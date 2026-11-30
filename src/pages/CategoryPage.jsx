@@ -17,7 +17,7 @@ function CategoryPage() {
     setError(null);
 
     fetch(
-      `https://gutendex.com/books/?topic=${encodeURIComponent(kategori)}&page=${page}`
+      `https://gutendex.com/books?topic=${encodeURIComponent(kategori)}&page=${page}`
     )
       .then((response) => {
         if (!response.ok) {
