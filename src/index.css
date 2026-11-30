@@ -94,3 +94,32 @@ header button:hover {
     background-color: var(--gold);
     color: var(--brown-dark);
 }
+
+.categories {
+    position: relative;
+}
+
+.categories ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 0;
+    min-width: 180px;
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0;
+    list-style: none;
+    background-color: var(--brown-dark);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+}
+
+.categories li a {
+    display: block;
+    padding: 0.4rem 1rem;
+    font-weight: normal;
+}
+
+.categories li a:hover {
+    background-color: var(--brown);
+    color: var(--gold);
+}
