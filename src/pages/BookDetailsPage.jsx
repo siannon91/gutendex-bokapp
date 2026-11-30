@@ -1,11 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom";
+import { FavoritesContext } from "../context/FavoritesContext";
 
 function BookDetailsPage() {
   const { id } = useParams();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { addFavorite, removeFavorite, isFavorite } =
+    useContext(FavoritesContext);
 
   useEffect(() => {
     setLoading(true);
@@ -53,6 +56,13 @@ function BookDetailsPage() {
         <a href={readLink} target="_blank" rel="noreferrer">
           Les boka
         </a>
+      )}
+      {isFavorite(book.id) ? (
+        <button onClick={() => removeFavorite(book.id)}>
+          Fjern fra Favoritter
+        </button>
+      ) : (
+        <button onClick={() => addFavorite(book)}>Legg til i Favoritter</button>
       )}
     </div>
   );
