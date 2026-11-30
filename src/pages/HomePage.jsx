@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import BookCard from "../components/BookCard";
 
 function HomePage() {
   const [books, setBooks] = useState([]);
@@ -29,11 +30,11 @@ function HomePage() {
   return (
     <div>
       <h1>Hjem</h1>
-      <ul>
+      <div className="book-grid">
         {books.map((book) => (
-          <li key={book.id}>{book.title}</li>
+          <BookCard key={book.id} book={book} />
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
