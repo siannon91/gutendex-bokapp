@@ -31,7 +31,31 @@ function BookDetailsPage() {
   if (loading) return <p>Laster...</p>;
   if (error) return <p>Feil: {error}</p>;
 
-  return <h1>{book.title}</h1>;
+  const authors =
+    book.authors.length > 0
+      ? book.authors.map((author) => author.name).join(", ")
+      : "Ukjent forfatter";
+
+  const categories =
+    book.bookshelves.length > 0 ? book.bookshelves.join(", ") : "Ingen kategori";
+
+  const languages = book.languages.join(", ");
+  const readLink = book.formats["text/html"];
+
+  return (
+    <div className="book-details">
+      <h1>{book.title}</h1>
+      <p>Forfatter: {authors}</p>
+      <p>Nedlastinger: {book.download_count}</p>
+      <p>Kategori: {categories}</p>
+      <p>Språk: {languages}</p>
+      {readLink && (
+        <a href={readLink} target="_blank" rel="noreferrer">
+          Les boka
+        </a>
+      )}
+    </div>
+  );
 }
 
 export default BookDetailsPage;
