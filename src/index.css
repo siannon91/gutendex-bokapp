@@ -37,3 +37,60 @@ main {
     margin: 0 auto;
     padding: 1.5rem;
 }
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--brown-dark);
+    border-bottom: 3px solid var(--gold);
+}
+
+header a {
+    color: var(--parchment-light);
+    font-weight: bold;
+}
+
+header a:hover {
+    color: var(--gold);
+}
+
+header > a:first-child {
+    font-size: 1.3rem;
+}
+
+header > a:last-child {
+    margin-left: auto;
+}
+
+header form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+header input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    background-color: var(--parchment-light);
+    color: var(--brown-dark);
+}
+
+header button {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    background-color: var(--burgundy);
+    color: var(--parchment-light);
+    cursor: pointer;
+}
+
+header button:hover {
+    background-color: var(--gold);
+    color: var(--brown-dark);
+}
