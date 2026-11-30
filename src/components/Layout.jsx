@@ -1,12 +1,10 @@
-import { Link, Outlet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
+import Header from "./Header";
 
 function Layout() {
   return (
     <>
-      <header>
-        <Link to="/">Gutendex Bokapp</Link>
-        <Link to="/favoritter">Favoritter</Link>
-      </header>
+      <Header />
       <main>
         <Outlet />
       </main>
