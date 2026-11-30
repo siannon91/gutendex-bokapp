@@ -123,3 +123,26 @@ header button:hover {
     background-color: var(--brown);
     color: var(--gold);
 }
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.5rem;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aspect-ratio: 3 / 4;
+    padding: 2rem 1.5rem 2rem 3rem;
+    background-image: url("./assets/book.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+}
