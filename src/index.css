@@ -1,0 +1,39 @@
+:root {
+    --parchment: #e9d9b5;
+    --parchment-light: #f4e9cf;
+    --brown-dark: #3a2418;
+    --brown: #5c3b28;
+    --gold: #b8923a;
+    --forest: #2f4a3a;
+    --burgundy: #6b1e2e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--parchment);
+    color: var(--brown-dark);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--forest);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--burgundy);
+}
+
+h1 {
+    color: var(--brown);
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
