@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
+import API_BASE from "../config";
 
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -16,7 +17,8 @@ function HomePage() {
     setLoading(true);
     setError(null);
 
-    let url = `https://gutendex.com/books?page=${page}`;
+    //let url = `https://gutendex.com/books?page=${page}`;
+    let url = `${API_BASE}/books?page=${page}`;
     if (search) {
       url += `&search=${encodeURIComponent(search)}`;
     }

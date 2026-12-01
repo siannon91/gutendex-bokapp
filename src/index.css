@@ -135,11 +135,11 @@ header button:hover {
     flex-direction: column;
     justify-content: center;
     aspect-ratio: 3 / 4;
-    padding: 2rem 1.5rem 2rem 3rem;
+    padding: 1.5rem 1.3rem 1.5rem 2.3rem;
     background-image: url("./assets/book.png");
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
     transition: transform 0.2s;
 }
 
@@ -149,11 +149,11 @@ header button:hover {
 
 .book-card h3 {
     margin: 0 0 0.75rem;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-weight: bold;
     text-align: center;
     color: var(--gold);
-    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.15);
+    text-shadow: 0 -1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.15);
     display: -webkit-box;
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;

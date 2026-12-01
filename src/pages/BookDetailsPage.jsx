@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom";
 import { FavoritesContext } from "../context/FavoritesContext";
+import API_BASE from "../config";
 
 function BookDetailsPage() {
   const { id } = useParams();
@@ -14,7 +15,8 @@ function BookDetailsPage() {
     setLoading(true);
     setError(null);
 
-    fetch(`https://gutendex.com/books/${id}`)
+//fetch(`https://gutendex.com/books/${id}`)
+    fetch(`${API_BASE}/books/${id}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Noe gikk galt");
