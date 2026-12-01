@@ -186,6 +186,7 @@ header button:hover {
     background-size: 100% 100%;
     background-repeat: no-repeat;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+    container-type: inline-size;
 }
 
 .page {
@@ -204,20 +205,20 @@ header button:hover {
     left: 54%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 0 1rem;
+    justify-content: flex-start;
+    padding: 0 1rem 0;
     color: var(--brown-dark);
 }
 
 .page-right h1 {
     margin: 0 0 1rem;
-    font-size: clamp(1rem, 2.6vw, 1.7rem);
+    font-size: clamp(1rem, 4cqw, 2.4rem);
     overflow-wrap: anywhere;
 }
 
 .page-right p {
     margin: 0.3rem 0;
-    font-size: clamp(0.75rem, 1.5vw, 1rem);
+    font-size: clamp(0.75rem, 2.2cqw, 1.2rem);
 }
 
 .page-left img {
