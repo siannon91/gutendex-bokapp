@@ -1,16 +1,12 @@
-# React + Vite
+# Gutendex Bokapp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+En React-applikasjon der du kan søke etter bøker, utforske kategorier og lagre favoritter. Data hentes fra Gutendex API, som bygger på Project Gutenberg.
 
-Currently, two official plugins are available:
+## Funksjoner
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Søk etter bøker på tittel, med paginering
+- Kategorimeny med 13 kategorier (Fiction, Mystery, Thriller, Romance, Fantasy, Morality, Society, Power, Justice, Adventure, Tragedy og War, Philosophy)
+- Detaljside for hver bok med forfatter, antall nedlastinger, kategori, språk og lenke til boka
+- Favorittbøker som lagres i localStorage
+- Loading-status og feilmeldinger
+- Responsivt design

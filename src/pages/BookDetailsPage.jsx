@@ -46,26 +46,36 @@ function BookDetailsPage() {
 
   const languages = book.languages.join(", ");
   const readLink = book.formats["text/html"];
+  const coverUrl = `https://picsum.photos/seed/${book.id}/300/450`;
 
   return (
     <div className="book-details">
-      <h1>{book.title}</h1>
-      <p>Forfatter: {authors}</p>
-      <p>Nedlastinger: {book.download_count}</p>
-      <p>Kategori: {categories}</p>
-      <p>Språk: {languages}</p>
-      {readLink && (
-        <a href={readLink} target="_blank" rel="noreferrer">
-          Les boka
-        </a>
-      )}
-      {isFavorite(book.id) ? (
-        <button onClick={() => removeFavorite(book.id)}>
-          Fjern fra Favoritter
-        </button>
-      ) : (
-        <button onClick={() => addFavorite(book)}>Legg til i Favoritter</button>
-      )}
+      <div className="open-book">
+        <div className="page page-left">
+          <img src={coverUrl} alt={`Omslag til ${book.title}`} />
+        </div>
+        <div className="page page-right">
+          <h1>{book.title}</h1>
+          <p>Forfatter: {authors}</p>
+          <p>Nedlastinger: {book.download_count}</p>
+          <p>Kategori: {categories}</p>
+          <p>Språk: {languages}</p>
+        </div>
+      </div>
+      <div className="book-actions">
+        {readLink && (
+          <a href={readLink} target="_blank" rel="noreferrer">
+            Les boka
+          </a>
+        )}
+        {isFavorite(book.id) ? (
+          <button onClick={() => removeFavorite(book.id)}>
+            Fjern fra Favoritter
+          </button>
+        ) : (
+          <button onClick={() => addFavorite(book)}>Legg til i Favoritter</button>
+        )}
+      </div>
     </div>
   );
 }
