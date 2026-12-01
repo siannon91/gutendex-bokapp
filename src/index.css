@@ -255,3 +255,12 @@ button,
 input {
     font-family: inherit;
 }
+
+.bookmark {
+    position: absolute;
+    top: -0.5%;
+    left: 7%;
+    width: 7cqw;
+    height: auto;
+    z-index: 2;
+}

@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom";
 import { FavoritesContext } from "../context/FavoritesContext";
 import API_BASE from "../config";
+import bookmark from "../assets/favoritt.png";
 
 function BookDetailsPage() {
   const { id } = useParams();
@@ -61,6 +62,9 @@ function BookDetailsPage() {
           <p>Kategori: {categories}</p>
           <p>Språk: {languages}</p>
         </div>
+        {isFavorite(book.id) && (
+          <img className="bookmark" src={bookmark} alt="Favoritt" />
+        )}
       </div>
       <div className="book-actions">
         {readLink && (
