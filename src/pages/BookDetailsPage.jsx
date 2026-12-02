@@ -16,8 +16,8 @@ function BookDetailsPage() {
     setLoading(true);
     setError(null);
 
-//fetch(`https://gutendex.com/books/${id}`)
-    fetch(`${API_BASE}/books/${id}`)
+    fetch(`https://gutendex.com/books/${id}`)
+    //fetch(`${API_BASE}/books/${id}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Noe gikk galt");
