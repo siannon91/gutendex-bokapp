@@ -19,7 +19,7 @@ function Header() {
 
   return (
     <header>
-      <Link to="/">Gutendex Bokapp</Link>
+      <Link to="/">BOKapp</Link>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
