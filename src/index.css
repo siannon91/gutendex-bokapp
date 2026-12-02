@@ -1,3 +1,8 @@
+@font-face {
+    font-family: "Glyphic";
+    src: url(./assets/Glyphic.ttf);
+}
+
 :root {
     --parchment: #e9d9b5;
     --parchment-light: #f4e9cf;
@@ -23,6 +28,7 @@ body {
     background-color: var(--parchment);
     color: var(--brown-dark);
     line-height: 1.5;
+    font-family: "Glyphic";
 }
 
 a {
@@ -78,7 +84,7 @@ header > a:last-child {
 
 header form {
     display: flex;
-    gap: 0.5rem;
+    gap: 1rem;
 }
 
 header input {
@@ -90,7 +96,7 @@ header input {
 }
 
 header button {
-    padding: 0.5rem 0.9rem;
+    padding: 0.45rem 1rem;
     border: 1px solid var(--gold);
     border-radius: 4px;
     background-color: var(--burgundy);
@@ -370,12 +376,12 @@ footer a:hover {
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
-    padding: 0;
+    padding: 0 0 5px 0;
     border: 1px solid var(--gold);
     border-radius: 50%;
     background-color: var(--burgundy);
     color: var(--parchment-light);
-    font-size: 1.3rem;
+    font-size: 1.7rem;
     cursor: pointer;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
@@ -384,4 +390,10 @@ footer a:hover {
 .floating-buttons button:hover {
     background-color: var(--gold);
     color: var(--brown-dark);
+}
+
+.page-number.active {
+    text-decoration: underline;
+    font-size: 1.4rem;
+    color: var(--burgundy);
 }
