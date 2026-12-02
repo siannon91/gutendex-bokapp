@@ -54,7 +54,7 @@ function CategoryPage() {
 
   return (
     <div>
-      <h1>Kategori: {kategori}</h1>
+      <h1>Kategori: <span className="category-name">{kategori}</span></h1>
       <div className="book-grid">
         {books.map((book) => (
           <BookCard key={book.id} book={book} />

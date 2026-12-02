@@ -264,3 +264,7 @@ input {
     height: auto;
     z-index: 2;
 }
+
+.category-name {
+    text-transform: uppercase;
+}
