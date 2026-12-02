@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import Header from "./Header";
+import FloatingButtons from "./FloatingButtons";
 
 function Layout() {
   return (
@@ -8,6 +9,7 @@ function Layout() {
       <main>
         <Outlet />
       </main>
+      <FloatingButtons />
       <footer>
         Bokdata og omslag fra{" "}
         <a href="https://openlibrary.org" target="_blank" rel="noreferrer">

@@ -41,7 +41,7 @@ h1 {
 main {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: 1.5rem 1.5rem 4rem;
     flex: 1;
     width: 100%;
 }
@@ -348,4 +348,40 @@ footer a:hover {
 .status-message.error {
     color: var(--burgundy);
     font-weight: bold;
+}
+
+.floating-buttons {
+    position: sticky;
+    bottom: 1rem;
+    z-index: 15;
+    height: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-right: 1rem;
+}
+
+.floating-buttons a,
+.floating-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background-color: var(--burgundy);
+    color: var(--parchment-light);
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.floating-buttons a:hover,
+.floating-buttons button:hover {
+    background-color: var(--gold);
+    color: var(--brown-dark);
 }

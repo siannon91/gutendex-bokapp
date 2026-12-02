@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
 import { API_BASE, fromSubjectWork } from "../api/openLibrary";
 
-const LIMIT = 24;
+const LIMIT = 25;
 
 function CategoryPage() {
   const { kategori } = useParams();

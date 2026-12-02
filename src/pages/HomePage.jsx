@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
 import { API_BASE, fromSearchDoc } from "../api/openLibrary";
 
-const LIMIT = 24;
+const LIMIT = 25;
 
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
