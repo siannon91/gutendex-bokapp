@@ -268,3 +268,16 @@ input {
 .category-name {
     text-transform: uppercase;
 }
+
+.no-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: var(--parchment);
+    border: 2px solid var(--gold);
+    color: var(--brown);
+    font-style: italic;
+    text-align: center;
+}

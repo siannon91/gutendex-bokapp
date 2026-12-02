@@ -57,7 +57,15 @@ function BookDetailsPage() {
     <div className="book-details">
       <div className="open-book">
         <div className="page page-left">
-          {coverUrl && <img src={coverUrl} alt={`Omslag til ${book.title}`} />}
+          {coverUrl && coverStep === 0 ? (
+            <img
+              src={coverUrl}
+              alt={`Omslag til ${book.title}`}
+              onError={() => setCoverStep(1)}
+            />
+          ) : (
+            <div className="no-cover">Ingen omslag</div>
+          )}
         </div>
         <div className="page page-right">
           <h1>{book.title}</h1>
