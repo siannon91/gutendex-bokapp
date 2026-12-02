@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
-import { API_BASE, fromSearchDoc } from "../api/openLibrary";
-
-const LIMIT = 25;
+import { API_BASE, LIMIT, fromSearchDoc } from "../api/openLibrary";
 
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -14,6 +12,7 @@ function HomePage() {
   const [error, setError] = useState(null);
   const [hasNext, setHasNext] = useState(false);
   const [hasPrevious, setHasPrevious] = useState(false);
+  const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
     setLoading(true);
@@ -38,6 +37,7 @@ function HomePage() {
         setBooks(data.docs.map(fromSearchDoc));
         setHasNext(Number(page) * LIMIT < total);
         setHasPrevious(Number(page) > 1);
+        setTotalPages(Math.max(1, Math.ceil(total / LIMIT)));
         setLoading(false);
       })
       .catch((err) => {

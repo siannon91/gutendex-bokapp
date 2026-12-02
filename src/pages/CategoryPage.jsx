@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
-import { API_BASE, fromSubjectWork } from "../api/openLibrary";
-
-const LIMIT = 25;
+import { API_BASE, LIMIT, fromSubjectWork } from "../api/openLibrary";
 
 function CategoryPage() {
   const { kategori } = useParams();
@@ -14,6 +12,7 @@ function CategoryPage() {
   const [error, setError] = useState(null);
   const [hasNext, setHasNext] = useState(false);
   const [hasPrevious, setHasPrevious] = useState(false);
+  const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
     setLoading(true);
@@ -37,6 +36,7 @@ function CategoryPage() {
         setBooks(data.works.map(fromSubjectWork));
         setHasNext(offset + LIMIT < data.work_count);
         setHasPrevious(Number(page) > 1);
+        setTotalPages(Math.max(1, Math.ceil(data.work_count / LIMIT)));
         setLoading(false);
       })
       .catch((err) => {

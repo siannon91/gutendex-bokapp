@@ -1,5 +1,6 @@
 export const API_BASE = "https://openlibrary.org";
 export const COVERS_BASE = "https://covers.openlibrary.org";
+export const LIMIT = 25;
 
 export function getCoverUrl(coverId, size = "M") {
 
