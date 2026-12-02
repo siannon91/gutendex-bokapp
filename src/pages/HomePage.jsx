@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
-import API_BASE from "../config";
+import { API_BASE, fromSearchDoc } from "../api/openLibrary";
+
+const LIMIT = 24;
 
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -17,11 +19,12 @@ function HomePage() {
     setLoading(true);
     setError(null);
 
-    let url = `https://gutendex.com/books?page=${page}`;
-    //let url = `${API_BASE}/books?page=${page}`;
-    if (search) {
-      url += `&search=${encodeURIComponent(search)}`;
-    }
+    const query = search || "classics";
+    const fields =
+      "key,title,author_name,first_publish_year,edition_count,subject,cover_i";
+    const url = `${API_BASE}/search.json?q=${encodeURIComponent(
+      query
+    )}&page=${page}&limit=${LIMIT}&fields=${fields}`;
 
     fetch(url)
       .then((response) => {
@@ -31,9 +34,10 @@ function HomePage() {
         return response.json();
       })
       .then((data) => {
-        setBooks(data.results);
-        setHasNext(data.next !== null);
-        setHasPrevious(data.previous !== null);
+        const total = data.numFound ?? data.num_found ?? 0;
+        setBooks(data.docs.map(fromSearchDoc));
+        setHasNext(Number(page) * LIMIT < total);
+        setHasPrevious(Number(page) > 1);
         setLoading(false);
       })
       .catch((err) => {
