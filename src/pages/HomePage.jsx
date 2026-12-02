@@ -55,13 +55,13 @@ function HomePage() {
     setSearchParams(params);
   }
 
-  if (loading) return <p>Laster...</p>;
-  if (error) return <p>Feil: {error}</p>;
+  if (loading) return <p className="status-message">Laster...</p>;
+  if (error) return <p className="status-message error">Feil: {error}</p>;
   if (books.length === 0) {
     return (
       <div>
         <h1>Hjem</h1>
-        <p>Ingen bøker funnet.</p>
+        <p className="status-message">Ingen bøker funnet.</p>
       </div>
     );
   }

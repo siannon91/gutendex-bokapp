@@ -49,8 +49,8 @@ function CategoryPage() {
     setSearchParams({ page: newPage });
   }
 
-  if (loading) return <p>Laster...</p>;
-  if (error) return <p>Feil: {error}</p>;
+  if (loading) return <p className="status-message">Laster...</p>;
+  if (error) return <p className="status-message error">Feil: {error}</p>;
 
   return (
     <div>
