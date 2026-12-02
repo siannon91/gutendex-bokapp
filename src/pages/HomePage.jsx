@@ -57,6 +57,14 @@ function HomePage() {
 
   if (loading) return <p>Laster...</p>;
   if (error) return <p>Feil: {error}</p>;
+  if (books.length === 0) {
+    return (
+      <div>
+        <h1>Hjem</h1>
+        <p>Ingen bøker funnet.</p>
+      </div>
+    );
+  }
 
   return (
     <div>
