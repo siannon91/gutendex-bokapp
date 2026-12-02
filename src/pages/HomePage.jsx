@@ -75,13 +75,21 @@ function HomePage() {
         ))}
       </div>
       <div className="pagination">
-        {hasPrevious && (
-          <button onClick={() => goToPage(Number(page) - 1)}>Forrige</button>
-        )}
-        <span>Side {page}</span>
-        {hasNext && (
-          <button onClick={() => goToPage(Number(page) + 1)}>Neste</button>
-        )}
+          <button
+            onClick={() => goToPage(Number(page) - 1)}
+            disabled={!hasPrevious}
+            aria-label="Forrige side"
+          >
+            ←
+          </button>
+          <span>Side {page}</span>
+          <button
+            onClick={() => goToPage(Number(page) + 1)}
+            disabled={!hasNext}
+            aria-label="Neste side"
+          >
+            →
+          </button>
       </div>
     </div>
   );
