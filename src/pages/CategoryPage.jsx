@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
-import API_BASE from "../config";
+import { API_BASE, fromSubjectWork } from "../api/openLibrary";
+
+const LIMIT = 24;
 
 function CategoryPage() {
   const { kategori } = useParams();
@@ -17,7 +19,13 @@ function CategoryPage() {
     setLoading(true);
     setError(null);
 
-  fetch(`https://gutendex.com/books?topic=${encodeURIComponent(kategori)}&page=${page}`)
+    const offset = (Number(page) - 1) * LIMIT;
+    const url = `${API_BASE}/subjects/${encodeURIComponent(
+      kategori
+    )}.json?limit=${LIMIT}&offset=${offset}`;
+
+    fetch(url)
+  //(`https://gutendex.com/books?topic=${encodeURIComponent(kategori)}&page=${page}`)
   //fetch(`${API_BASE}/books?topic=${encodeURIComponent(kategori)}&page=${page}`)
       .then((response) => {
         if (!response.ok) {
@@ -26,9 +34,9 @@ function CategoryPage() {
         return response.json();
       })
       .then((data) => {
-        setBooks(data.results);
-        setHasNext(data.next !== null);
-        setHasPrevious(data.previous !== null);
+        setBooks(data.works.map(fromSubjectWork));
+        setHasNext(offset + LIMIT < data.work_count);
+        setHasPrevious(Number(page) > 1);
         setLoading(false);
       })
       .catch((err) => {
