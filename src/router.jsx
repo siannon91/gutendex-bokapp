@@ -16,6 +16,8 @@ const router = createBrowserRouter([
       { path: "favoritter", element: <FavoritesPage /> },
     ],
   },
-]);
+], {
+  basename: "/gutendex-bokapp",
+});
 
 export default router;
