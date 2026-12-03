@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import categories from "../data/categories";
 
@@ -6,6 +6,21 @@ function Header() {
   const [searchText, setSearchText] = useState("");
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleClickOutside);
+    };
+  }, []);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -30,7 +45,7 @@ function Header() {
         <button type="submit">Søk</button>
       </form>
       
-      <div className="categories">
+      <div className="categories" ref={menuRef}>
         <button type="button" onClick={() => setMenuOpen(!menuOpen)}>
           Kategorier ▾
         </button>

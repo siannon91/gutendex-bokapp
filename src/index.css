@@ -199,7 +199,7 @@ header button:hover {
     background-image: url("./assets/openbook.png");
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 1));
     container-type: inline-size;
 }
 
